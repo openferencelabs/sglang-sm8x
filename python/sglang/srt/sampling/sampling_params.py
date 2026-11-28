@@ -16,6 +16,7 @@
 import copy
 import logging
 import math
+import os
 from typing import Any, Dict, List, Optional, Sequence, Set, Union
 
 import msgspec
@@ -259,6 +260,10 @@ class SamplingParams(msgspec.Struct, kw_only=True, array_like=True):
         self.ebnf = self.ebnf or None
         self.structural_tag = self.structural_tag or None
 
+        # ofl: temperature floor (production service)
+        _ofl_floor = float(os.environ.get("OFL_TEMPERATURE_FLOOR", "0") or 0)
+        if _ofl_floor > 0 and 0 <= self.temperature < _ofl_floor:
+            self.temperature = _ofl_floor
         # Process some special cases
         if 0 <= self.temperature < _SAMPLING_EPS:
             # top_k = 1 means greedy sampling
