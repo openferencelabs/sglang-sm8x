@@ -341,6 +341,39 @@ E13/E16 and the README had called this "SM86-specific"; that was wrong and is co
 ratio 0.3 + `--max-total-tokens 500000` -> pass 2 **98.1%** (0.85 s); ratio 0.15 + the same cap -> **34.2%** (11.8 s). This also removes the `--max-total-tokens` confound noted in E16 (same cap in both arms).
 The ratio dependence is still unexplained; upstream #33713 (SSM nodes pruned on device eviction, host tier never consulted) has an independent 2x RTX 3090 reproduction of the symptom and is the likely neighbourhood.
 
+### E18 Other KV cache dtypes on SM86 (all fail to start; fp8 E5M2 is the only compressed option)
+Each launched with `kvq.sh` (chunked prefill 256), chat profile, TP=2:
+
+| `--kv-cache-dtype` | result |
+|---|---|
+| `fp8_e5m2` | works (E05, E10-E13, E16): 2x capacity, GSM8K unchanged (E11) |
+| `fp8_e4m3` | cache allocates (500,736 tokens) then the Triton attention kernel fails to compile: `type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')` |
+| `int8` | refused at startup: "supported on Ascend NPUs only; no other platform has kernels that read an INT8 KV cache" |
+| `mxfp8` | refused: requires SM100+ (Blackwell) for the FA4 MXFP8 attention path |
+| `nvfp4` | refused: NVFP4 prefill needs an FP8 E4M3 workspace or native NVFP4; the `triton` backend provides neither |
+| `fp4_mx_block16` | `NotImplementedError: "fill_cuda" not implemented for 'Float4_e2m1fn_x2'` |
+
+Consequence: on Ampere the KV compression ceiling with the shipped kernels is 2x (E5M2, 2 mantissa bits, quality gates in E05/E11). Anything denser (INT8 or 4-bit KV, or an E4M3-emulating Triton path via `fp8e4b15`)
+would need new attention kernels; not attempted. Item 6 (INT8/FP4 KV) is therefore investigated and blocked, not solved.
+
+### E19 Incident: GPU1 wedged during a HiCache run (open; box needs a host-side restart) + next-step plan
+2026-11-28 10:18 UTC: `hicache_run.sh m_r15` (fp8 KV, `--swa-full-tokens-ratio 0.15 --max-total-tokens 500000`, `--enable-metrics`, HiCache write_through with the **default kernel IO backend** + patch 11) died with
+`torch.AcceleratorError: CUDA error: unspecified launch failure` (asynchronous: the stack points at an unrelated `mamba_allocator.alloc_group_end`). Afterwards `nvidia-smi` reports
+`Unable to determine the device handle for GPU1: Unknown Error`, `nvidia-smi -r` finds no devices, and **CUDA cannot initialise at all in the container** (even pinned to GPU0 by UUID).
+The same config with ratio 0.3 (`m_r30`) completed normally on the same box minutes earlier (98.1% hit). Cause unknown: a device-level fault (power/PCIe/thermal or driver) is as likely as a software kernel bug; the earlier one-off
+`route.cuh invalid argument` crash may or may not be related. Lead worth testing after recovery: ratio 0.15 with the `direct` backend silently restores nothing (E16) while with the kernel backend it faulted, so the two failures may be one bug
+(a bad index/length on the load-back path when the SWA pool is small). Rerun with `CUDA_LAUNCH_BLOCKING=1` (or `compute-sanitizer`) on the ratio-0.15 config.
+Host: Threadripper PRO 5965WX (24c/48t, 1 NUMA node), 125 GB RAM, Samsung 990 PRO 2 TB NVMe, each GPU PCIe Gen4 x16 (idle reads gen1), no P2P (E02/H01).
+
+Plan to speed up prefill and decode on the 2-GPU TP=2 config (nothing below is measured yet except where stated):
+1. **Better GPU<->GPU transport through host RAM.** Communication is ~1/3 of a decode step and ~40% of prefill (E02, E09). NCCL tops out at ~5.1 GB/s through host memory and its env knobs did not help (H01), but each GPU has a Gen4 x16 link (~25 GB/s per direction),
+   so ~4-5x of link bandwidth is unused. A custom all-reduce that writes each rank's partial into pinned shared host memory with a GPU kernel, signals a flag, and has the peer read and add it (graph-capturable, no CPU proxy) targets that gap.
+   First measure the ceiling: pinned D2H/H2D and zero-copy kernel bandwidth at 0.6 MB (decode) and 12 MB (prefill) sizes, both directions at once.
+2. Overlap communication with compute (`--enable-two-batch-overlap` or micro-batching of the prefill chunk), if the Inkling path supports it: tests whether the 5 GB/s link can be hidden rather than shortened.
+3. Marlin expert tuning (22% of the decode step) and `attn_res` fusion.
+4. NVMe tier: `--hicache-storage-backend file` on the 990 PRO as an L3 prefix cache that survives restarts (capacity/persistence only; not a decode or fresh-prefill speed-up).
+5. Not worth trying: CPU offload of weights or live KV. Weights (18 GB) and the KV pool already fit in VRAM, and the host link is ~40x slower than VRAM, so offload can only lose speed for decode and prefill.
+
 ### P03 operational hazards found
 - Prompt-logprob requests all-gather full-vocab logits per chunk; the default 2048-row chunk OOMs at `--mem-fraction-static >= 0.80` on 24 GB. Launcher sets `SGLANG_LOGPROB_CHUNK_SIZE=512`.
 - First-use compilation after boot adds seconds to the first requests of each new shape; benchmarks must warm first (B01 lesson).
