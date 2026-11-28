@@ -271,7 +271,7 @@ HiCache: `--enable-hierarchical-cache --hicache-size 30 --hicache-write-policy w
 | HiCache, default IO backend (JIT copy kernel) | **segfault** in `transfer_hicache_all_layer_staged_lf_pf` on the first prefill | - |
 
 Cost on plain chat traffic (ShareGPT warm, HiCache direct vs none): c=64 851.8 vs 857.2 tok/s (-0.6%), c=16 478.7 vs 491.9 (-2.7%), c=16 mean TTFT 1.64 s vs 1.43 s.
-The default HiCache device-to-host kernel is not SM8x-safe (not investigated further; `direct` is the supported workaround here). "Hit" counts tokens restored from host.
+The default-backend segfault turned out NOT to be SM8x-specific: see E17 (CUDA toolchain ABI mismatch, fixed by patch 11). `direct` is only a workaround. "Hit" counts tokens restored from host.
 Not measured: HiCache under the 1M profile (where the host tier would keep a 1M prompt resident after eviction), `write_back` policy, storage backends.
 
 ### E14 Scheduler tuning (`cfg_run.sh`, ShareGPT warm, chat profile with int16 logits; baseline = E09 row: c=16 491.9 tok/s TTFT 1.43 s; c=64 857.2 tok/s TTFT 5.58 s ITL 53.6 ms)
@@ -321,8 +321,25 @@ trigger is the SWA:full ratio rather than SWA size (cause not found in the code;
 1M profile (ratio 0.05). Raising the ratio to 0.3 at a 1M pool would need ~5.8 GB/GPU of SWA KV, which does not fit next to the weights. **Consequence: on 2x3090, 1M context and the host KV tier are mutually exclusive profiles.**
 (An earlier version of that run also hit a 400 because a 1M "target" tokenises to 1.13M tokens, above the 1,048,576 window; use 900000 for ~1.015M tokens.)
 Side finding: in this container `RLIMIT_MEMLOCK` is 8 MB, so every HiCache host buffer logs `mlock ... failed: errno 12` and the host tier runs on unpinned memory (the restores that work are therefore not at best-case DMA speed; a pinned-memory run was not tried).
-The working and failing runs have identical HiCache log lines; the cause needs instrumentation in `UnifiedRadixCache` load-back, not log reading (filed upstream).
+The working and failing runs have identical HiCache log lines; the cause needs instrumentation in `UnifiedRadixCache` load-back, not log reading (tracked upstream in #33713).
 Harness fix found on the way: the runners now wait for the previous server to release the GPUs before relaunch (a premature relaunch OOMed once).
+
+### E17 Correction: the HiCache segfault is a CUDA toolchain ABI mismatch, not an SM86 problem (patch 11)
+Upstream #36302 describes the same crash: `staged_write_back.cuh` resolves `cudaMemcpyBatchAsync` with `dlsym` from the loaded libcudart but picks the function-pointer type from the compile-time
+`CUDA_VERSION`; CUDA 13 dropped the trailing `failIdx` argument, so nvcc 12.x + a CUDA 13 runtime calls it with the wrong arity. This box is exactly that: **nvcc 12.9, torch 2.14.1+cu132 (CUDA 13.2 runtime)**.
+Test (base checkpoint `thinkingmachines/Inkling-2-Mini`, working set 300k vs 250k pool, default IO backend, no other flags):
+
+| build | result |
+|---|---|
+| unmodified | SIGSEGV on the first prefill after warm-up (`base_segv`; same stack as on the uncensored model) |
+| force the CUDA-13 signature (`#if 1`) | works: pass 2 hit **98.2%**, TTFT **0.86 s**, 10.9 s (`base_abi`) |
+| **patch 11: dispatch on `cudaRuntimeGetVersion` resolved through the same `dlsym`** | works: pass 2 hit **98.2%**, TTFT **0.88 s**, 11.0 s (`base_abifix`) |
+| (E13) `--hicache-io-backend direct` workaround | pass 2 hit 98.2%, 11.3 s |
+
+So the default kernel IO backend is usable (and marginally faster than `direct`). Not tested: a CUDA 12 runtime (that branch is the unchanged original code).
+E13/E16 and the README had called this "SM86-specific"; that was wrong and is corrected. All three issue repros (segfault, ratio 0.3 restores, ratio 0.15 does not) were re-run on the **base** checkpoint, not only the uncensored variant:
+ratio 0.3 + `--max-total-tokens 500000` -> pass 2 **98.1%** (0.85 s); ratio 0.15 + the same cap -> **34.2%** (11.8 s). This also removes the `--max-total-tokens` confound noted in E16 (same cap in both arms).
+The ratio dependence is still unexplained; upstream #33713 (SSM nodes pruned on device eviction, host tier never consulted) has an independent 2x RTX 3090 reproduction of the symptom and is the likely neighbourhood.
 
 ### P03 operational hazards found
 - Prompt-logprob requests all-gather full-vocab logits per chunk; the default 2048-row chunk OOMs at `--mem-fraction-static >= 0.80` on 24 GB. Launcher sets `SGLANG_LOGPROB_CHUNK_SIZE=512`.

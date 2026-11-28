@@ -1,0 +1,16 @@
+=== base_r30 (--kv-cache-dtype fp8_e5m2 --swa-full-tokens-ratio 0.3 --max-total-tokens 500000 --enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through --hicache-io-backend direct --hicache-mem-layout page_first_direct)
+--- pass 1
+Successful requests:                     220       
+Benchmark duration (s):                  275.71    
+Output token throughput (tok/s):         25.53     
+Mean TTFT (ms):                          11766.19  
+Median TTFT (ms):                        11063.09  
+prompt tokens computed=964299 reused=500992 hit rate=34.2%
+--- pass 2
+Successful requests:                     220       
+Benchmark duration (s):                  22.77     
+Output token throughput (tok/s):         309.20    
+Mean TTFT (ms):                          849.50    
+Median TTFT (ms):                        720.73    
+prompt tokens computed=27339 reused=1437952 hit rate=98.1%
+DONE

@@ -1,0 +1,16 @@
+=== base_abi (--enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through)
+--- pass 1
+Successful requests:                     100       
+Benchmark duration (s):                  124.98    
+Output token throughput (tok/s):         25.60     
+Mean TTFT (ms):                          11759.60  
+Median TTFT (ms):                        11069.41  
+prompt tokens computed=438946 reused=230912 hit rate=34.5%
+--- pass 2
+Successful requests:                     100       
+Benchmark duration (s):                  10.91     
+Output token throughput (tok/s):         293.33    
+Mean TTFT (ms):                          862.47    
+Median TTFT (ms):                        751.31    
+prompt tokens computed=11810 reused=658048 hit rate=98.2%
+DONE

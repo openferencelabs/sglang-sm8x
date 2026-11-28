@@ -1,6 +1,6 @@
 # Inkling 2 Mini (Uncensored) on SGLang, 2x RTX 3090
 
-SGLang `main` at `37a52b4427` does not run Inkling 2 on Ampere (it assumes SM90+). the commits on this branch (`ofl-sm8x`, 12 commits on top of `37a52b4427`)
+SGLang `main` at `37a52b4427` does not run Inkling 2 on Ampere (it assumes SM90+). the commits on this branch (`ofl-sm8x`, on top of `37a52b4427`)
 ports it to SM86. `EXPERIMENTS.md` is the lab notebook: every number below links to a run there, including the mistakes and corrections.
 
 ## Verified results (2x RTX 3090 24 GB, PCIe without P2P, TP=2, rented host)
@@ -47,8 +47,8 @@ SGLANG_ALLOW_OVERWRITE_LONGER_CONTEXT_LEN=1 /workspace/sglang/launch.sh long --c
 The two profiles are different memory budgets on 24 GB: big decode CUDA graphs (bs up to 104, needed for >48 concurrent requests, E04) cost 1.8 GB/GPU and do not
 fit next to a 1M-token pool. `--cuda-graph-backend-prefill disabled` is required (prefill graph capture fails with the Triton backend).
 
-Optional host KV tier (+30 GB RAM per rank): add `--enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through --hicache-io-backend direct --hicache-mem-layout page_first_direct`.
-The default HiCache IO backend segfaults on SM86 (E13); keep `direct`. HiCache only restores with the default `--swa-full-tokens-ratio 0.3`; it is silently inert below that, so it cannot be combined with the 1M-context profile (E16).
+Optional host KV tier (+30 GB RAM per rank): add `--enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through`.
+With nvcc 12.x and a CUDA 13 torch runtime the default HiCache copy kernel segfaults (a toolchain ABI mismatch, E17); patch 11 fixes it, or add `--hicache-io-backend direct --hicache-mem-layout page_first_direct`. HiCache only restores with the default `--swa-full-tokens-ratio 0.3`; it is silently inert below that, so it cannot be combined with the 1M-context profile (E16).
 
 Benchmarks: `bench_sharegpt.sh <tag> <concs>` (warms first), `bench.sh`, `ab_*.sh` drivers, `long_ctx.py`, `cache_hit.py`, `power_run.sh`.
 Quality gates: `logprob_dump.py`, `cont_dump.py`, `kvq.sh` (use `kvq.sh` for anything touching the KV cache; a single-chunk prefill never reads stored KV).

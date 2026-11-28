@@ -1,0 +1,7 @@
+=== base_segv (--enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through)
+--- pass 1
+prompt tokens computed=0 reused=0 hit rate=0.0%
+--- pass 2
+prompt tokens computed=0 reused=0 hit rate=0.0%
+SERVER CRASHED
+DONE
