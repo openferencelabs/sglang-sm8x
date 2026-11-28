@@ -1,0 +1,52 @@
+=== base (OFL_LOGITS_INT16=0 OFL_BF16_COMBINE_MIN_TOKENS=512)
+dumped [2061, 1794, 607] prompt tokens -> results/q_comm_base.json
+[sharegpt c=1] Successful requests: 16 
+[sharegpt c=1] Output token throughput (tok/s): 74.78 
+[sharegpt c=1] Mean TTFT (ms): 200.13 
+[sharegpt c=1] Mean ITL (ms): 12.76 
+[sharegpt c=1] P99 ITL (ms): 13.28 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 483.16 
+[sharegpt c=16] Mean TTFT (ms): 1429.49 
+[sharegpt c=16] Mean ITL (ms): 27.94 
+[sharegpt c=16] P99 ITL (ms): 29.32 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 828.42 
+[sharegpt c=64] Mean TTFT (ms): 5592.35 
+[sharegpt c=64] Mean ITL (ms): 56.20 
+[sharegpt c=64] P99 ITL (ms): 60.55 
+=== int16 (OFL_LOGITS_INT16=1 OFL_BF16_COMBINE_MIN_TOKENS=512)
+dumped [2061, 1794, 607] prompt tokens -> results/q_comm_int16.json
+[sharegpt c=1] Successful requests: 16 
+[sharegpt c=1] Output token throughput (tok/s): 75.22 
+[sharegpt c=1] Mean TTFT (ms): 198.13 
+[sharegpt c=1] Mean ITL (ms): 12.69 
+[sharegpt c=1] P99 ITL (ms): 13.16 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 491.92 
+[sharegpt c=16] Mean TTFT (ms): 1425.82 
+[sharegpt c=16] Mean ITL (ms): 27.36 
+[sharegpt c=16] P99 ITL (ms): 28.96 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 857.19 
+[sharegpt c=64] Mean TTFT (ms): 5576.05 
+[sharegpt c=64] Mean ITL (ms): 53.63 
+[sharegpt c=64] P99 ITL (ms): 58.26 
+=== int16_bf16dec (OFL_LOGITS_INT16=1 OFL_BF16_COMBINE_MIN_TOKENS=0)
+dumped [2061, 1794, 607] prompt tokens -> results/q_comm_int16_bf16dec.json
+[sharegpt c=1] Successful requests: 16 
+[sharegpt c=1] Output token throughput (tok/s): 74.57 
+[sharegpt c=1] Mean TTFT (ms): 198.99 
+[sharegpt c=1] Mean ITL (ms): 12.80 
+[sharegpt c=1] P99 ITL (ms): 13.26 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 508.35 
+[sharegpt c=16] Mean TTFT (ms): 1419.86 
+[sharegpt c=16] Mean ITL (ms): 26.28 
+[sharegpt c=16] P99 ITL (ms): 27.80 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 883.28 
+[sharegpt c=64] Mean TTFT (ms): 5579.66 
+[sharegpt c=64] Mean ITL (ms): 51.37 
+[sharegpt c=64] P99 ITL (ms): 55.61 
+DONE

@@ -1,0 +1,13 @@
+=== dp2 (--tp 1 --dp 2 --mem-fraction-static 0.93 --kv-cache-dtype fp8_e5m2 --cuda-graph-max-bs-decode 48 --swa-full-tokens-ratio 0.2)
+
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 315.79 
+[sharegpt c=16] Mean TTFT (ms): 2189.32 
+[sharegpt c=16] Mean ITL (ms): 42.27 
+[sharegpt c=16] P99 ITL (ms): 47.39 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 369.43 
+[sharegpt c=64] Mean TTFT (ms): 27676.42 
+[sharegpt c=64] Mean ITL (ms): 48.02 
+[sharegpt c=64] P99 ITL (ms): 76.49 
+DONE

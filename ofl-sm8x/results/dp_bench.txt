@@ -1,0 +1,3 @@
+per-replica c=8 (total 16): aggregate 209.4 tok/s (16384 tokens), mean TTFT 5093 ms, mean ITL 28.4 ms
+per-replica c=16 (total 32): aggregate 613.6 tok/s (32768 tokens), mean TTFT 1351 ms, mean ITL 34.5 ms
+per-replica c=28 (total 56): aggregate 796.5 tok/s (57344 tokens), mean TTFT 3534 ms, mean ITL 44.1 ms

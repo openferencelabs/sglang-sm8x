@@ -1,0 +1,9 @@
+dumped -> results/c_comm_512.json
+dumped -> results/c_comm_0.json
+prompt0: first divergence at token 1/256; top1-top2 margin there: a=0.028 b=0.259 nats
+prompt1: first divergence at token 21/256; top1-top2 margin there: a=0.027 b=0.163 nats
+prompt2: first divergence at token 1/256; top1-top2 margin there: a=0.107 b=0.556 nats
+prompt3: first divergence at token 14/256; top1-top2 margin there: a=0.383 b=0.019 nats
+prompt4: first divergence at token 1/256; top1-top2 margin there: a=0.331 b=0.189 nats
+prompt5: first divergence at token 24/256; top1-top2 margin there: a=0.169 b=0.008 nats
+DONE

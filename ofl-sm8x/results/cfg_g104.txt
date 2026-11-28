@@ -1,0 +1,18 @@
+=== g104 (--mem-fraction-static 0.85 --swa-full-tokens-ratio 0.3 --cuda-graph-max-bs-decode 104)
+graph bs: 1 2 4 8 12 16 24 32 40 48 56 64 72 80 88 96 104 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 472.17 
+[sharegpt c=16] Mean TTFT (ms): 1610.45 
+[sharegpt c=16] Mean ITL (ms): 28.00 
+[sharegpt c=16] P99 ITL (ms): 29.49 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 828.29 
+[sharegpt c=64] Mean TTFT (ms): 5592.02 
+[sharegpt c=64] Mean ITL (ms): 56.21 
+[sharegpt c=64] P99 ITL (ms): 60.31 
+[sharegpt c=96] Successful requests: 384 
+[sharegpt c=96] Output token throughput (tok/s): 863.31 
+[sharegpt c=96] Mean TTFT (ms): 9701.38 
+[sharegpt c=96] Mean ITL (ms): 74.42 
+[sharegpt c=96] P99 ITL (ms): 79.67 
+DONE

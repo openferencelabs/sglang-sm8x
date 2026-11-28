@@ -1,0 +1,10 @@
+=== radix ()
+Successful requests:                     128       
+Benchmark duration (s):                  55.46     
+Input token throughput (tok/s):          10376.14  
+Output token throughput (tok/s):         295.41    
+Mean TTFT (ms):                          7031.44   
+Median TTFT (ms):                        4820.33   
+Mean ITL (ms):                           53.68     
+radix: prompt tokens computed=142230 reused=437760 hit rate=75.5%
+DONE

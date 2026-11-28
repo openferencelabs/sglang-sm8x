@@ -1,0 +1,9 @@
+dumped -> results/c_i16_0.json
+dumped -> results/c_i16_1.json
+prompt0: identical over 256 tokens
+prompt1: first divergence at token 77/256; top1-top2 margin there: a=0.000 b=0.000 nats
+prompt2: identical over 256 tokens
+prompt3: identical over 256 tokens
+prompt4: identical over 256 tokens
+prompt5: identical over 256 tokens
+DONE

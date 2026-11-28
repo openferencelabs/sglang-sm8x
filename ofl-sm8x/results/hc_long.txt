@@ -1,0 +1,45 @@
+[2026-11-28 05:18:02 TP0 EP0 PID84626] Full KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1034752, K size: 3.95 GB, V size: 3.95 GB
+[2026-11-28 05:18:02 TP0 EP0 PID84626] SWA KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 51712, K size: 0.99 GB, V size: 0.99 GB
+[2026-11-28 05:18:02 TP1 EP1 PID84627] Full KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1034752, K size: 3.95 GB, V size: 3.95 GB
+[2026-11-28 05:18:02 TP1 EP1 PID84627] SWA KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 51712, K size: 0.99 GB, V size: 0.99 GB
+--- A=300k, then B=1M
+target=  300000 prompt_tokens=  337717 cached=      0 prefill+32dec=   191.9s ->    1764 tok/s | ITL@depth=  36.1 ms | retrieved=True | answer=' 9780-ALPHA-5856\n======================='
+Traceback (most recent call last):
+  File "/workspace/sglang/long_ctx.py", line 25, in <module>
+    t_pre, r = call(prompt, 32)
+               ^^^^^^^^^^^^^^^^
+  File "/workspace/sglang/long_ctx.py", line 10, in call
+    r = json.load(urllib.request.urlopen(urllib.request.Request(URL, body, {"Content-Type": "application/json"}), timeout=10800))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: Bad Request
+--- A again (identical) + different question
+identical prompt                   prompt=  337717 cached=  337664 (100.0%) latency=   0.81s
+same corpus, different question    prompt=  337716 cached=  337664 (100.0%) latency=   0.79s
+DONE
+target=  900000 prompt_tokens= 1015172 cached=      0 prefill+32dec=  1180.1s ->     861 tok/s | ITL@depth=  82.9 ms | retrieved=True | answer=' 1178-OMEGA-6001\n======================='
+--- A again after B
+target=  900000 prompt_tokens= 1015172 cached=1011712 prefill+32dec=   984.5s ->    1032 tok/s | ITL@depth=  59.9 ms | retrieved=True | answer=' 1178-OMEGA-6001\n======================='
+--- A again after B
+identical prompt                   prompt=  337717 cached=       0 (0.0%) latency= 192.36s
+identical prompt                   prompt=  337717 cached=  335872 (99.5%) latency= 191.37s
+same corpus, different question    prompt=  337716 cached=  336640 (99.7%) latency=   2.36s
+DONE2
+same corpus, different question    prompt=  337716 cached=  336640 (99.7%) latency=   2.61s
+DONE2

@@ -1,0 +1,16 @@
+=== nohicache ()
+--- pass 1
+Successful requests:                     100       
+Benchmark duration (s):                  124.02    
+Output token throughput (tok/s):         25.80     
+Mean TTFT (ms):                          11505.68  
+Median TTFT (ms):                        10962.18  
+prompt tokens computed=438946 reused=230912 hit rate=34.5%
+--- pass 2
+Successful requests:                     100       
+Benchmark duration (s):                  124.13    
+Output token throughput (tok/s):         25.78     
+Mean TTFT (ms):                          11516.40  
+Median TTFT (ms):                        10962.77  
+prompt tokens computed=438946 reused=230912 hit rate=34.5%
+DONE

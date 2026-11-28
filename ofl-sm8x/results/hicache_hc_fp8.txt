@@ -1,0 +1,16 @@
+=== hc_fp8 (--kv-cache-dtype fp8_e5m2 --enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through --hicache-io-backend direct --hicache-mem-layout page_first_direct)
+--- pass 1
+Successful requests:                     220       
+Benchmark duration (s):                  275.61    
+Output token throughput (tok/s):         25.54     
+Mean TTFT (ms):                          11826.13  
+Median TTFT (ms):                        11055.33  
+prompt tokens computed=939305 reused=493056 hit rate=34.4%
+--- pass 2
+Successful requests:                     220       
+Benchmark duration (s):                  22.84     
+Output token throughput (tok/s):         308.23    
+Mean TTFT (ms):                          839.72    
+Median TTFT (ms):                        726.33    
+prompt tokens computed=27229 reused=1431424 hit rate=98.1%
+DONE

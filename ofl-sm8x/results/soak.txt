@@ -1,0 +1,107 @@
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 806.53 
+[sharegpt c=64] Mean TTFT (ms): 6789.17 
+[sharegpt c=64] Mean ITL (ms): 53.57 
+[sharegpt c=64] P99 ITL (ms): 57.53 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 1 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 809.46 
+[sharegpt c=64] Mean TTFT (ms): 6709.69 
+[sharegpt c=64] Mean ITL (ms): 53.60 
+[sharegpt c=64] P99 ITL (ms): 57.85 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 2 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 809.43 
+[sharegpt c=64] Mean TTFT (ms): 6714.72 
+[sharegpt c=64] Mean ITL (ms): 53.58 
+[sharegpt c=64] P99 ITL (ms): 57.62 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 3 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 809.97 
+[sharegpt c=64] Mean TTFT (ms): 6682.53 
+[sharegpt c=64] Mean ITL (ms): 53.67 
+[sharegpt c=64] P99 ITL (ms): 58.10 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 4 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 809.68 
+[sharegpt c=64] Mean TTFT (ms): 6710.14 
+[sharegpt c=64] Mean ITL (ms): 53.59 
+[sharegpt c=64] P99 ITL (ms): 57.45 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 5 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 808.88 
+[sharegpt c=64] Mean TTFT (ms): 6710.19 
+[sharegpt c=64] Mean ITL (ms): 53.65 
+[sharegpt c=64] P99 ITL (ms): 58.14 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 6 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 808.46 
+[sharegpt c=64] Mean TTFT (ms): 6713.13 
+[sharegpt c=64] Mean ITL (ms): 53.65 
+[sharegpt c=64] P99 ITL (ms): 57.65 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 7 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 808.34 
+[sharegpt c=64] Mean TTFT (ms): 6718.54 
+[sharegpt c=64] Mean ITL (ms): 53.67 
+[sharegpt c=64] P99 ITL (ms): 57.55 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 8 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 809.57 
+[sharegpt c=64] Mean TTFT (ms): 6707.35 
+[sharegpt c=64] Mean ITL (ms): 53.60 
+[sharegpt c=64] P99 ITL (ms): 57.46 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 9 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 808.46 
+[sharegpt c=64] Mean TTFT (ms): 6733.80 
+[sharegpt c=64] Mean ITL (ms): 53.60 
+[sharegpt c=64] P99 ITL (ms): 57.80 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 10 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 808.63 
+[sharegpt c=64] Mean TTFT (ms): 6727.03 
+[sharegpt c=64] Mean ITL (ms): 53.61 
+[sharegpt c=64] P99 ITL (ms): 58.03 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 11 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 808.81 
+[sharegpt c=64] Mean TTFT (ms): 6714.61 
+[sharegpt c=64] Mean ITL (ms): 53.64 
+[sharegpt c=64] P99 ITL (ms): 57.86 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 12 health 200
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 809.02 
+[sharegpt c=64] Mean TTFT (ms): 6716.59 
+[sharegpt c=64] Mean ITL (ms): 53.61 
+[sharegpt c=64] P99 ITL (ms): 57.74 
+Successful requests:                     128       
+Successful requests:                     16        
+iter 13 health 200
+error lines in log: 0
+iterations: 13, log: logs/default.log
+DONE

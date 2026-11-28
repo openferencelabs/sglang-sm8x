@@ -1,0 +1,7 @@
+=== m3 (--context-length 1048576 --kv-cache-dtype fp8_e5m2 --swa-full-tokens-ratio 0.05 --mem-fraction-static 0.865 --chunked-prefill-size 4096 --cuda-graph-max-bs-decode 8)
+[2026-11-28 01:05:39 TP1 EP1 PID47265] Full KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 1034752, K size: 3.95 GB, V size: 3.95 GB
+[2026-11-28 01:05:39 TP1 EP1 PID47265] SWA KV Cache is allocated. dtype: torch.float8_e5m2, #tokens: 51712, K size: 0.99 GB, V size: 0.99 GB
+target=   32000 prompt_tokens=   35134 cached=      0 prefill+32dec=    11.4s ->    3225 tok/s | ITL@depth=  15.1 ms | retrieved=True | answer=' 7097-ALPHA-8789\n======================='
+target=  128000 prompt_tokens=  143615 cached=      0 prefill+32dec=    57.1s ->    2538 tok/s | ITL@depth=  22.7 ms | retrieved=True | answer=' 3002-OMEGA-1826\n======================='
+target=  256000 prompt_tokens=  288065 cached=      0 prefill+32dec=   150.3s ->    1923 tok/s | ITL@depth=  32.8 ms | retrieved=True | answer=' 5626-OMEGA-8013\nRecord 10666: client Ta'
+DONE

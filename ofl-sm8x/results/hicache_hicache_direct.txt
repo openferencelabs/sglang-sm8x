@@ -1,0 +1,16 @@
+=== hicache_direct (--enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through --hicache-io-backend direct --hicache-mem-layout page_first_direct)
+--- pass 1
+Successful requests:                     100       
+Benchmark duration (s):                  124.72    
+Output token throughput (tok/s):         25.66     
+Mean TTFT (ms):                          11563.12  
+Median TTFT (ms):                        11013.32  
+prompt tokens computed=438946 reused=230912 hit rate=34.5%
+--- pass 2
+Successful requests:                     100       
+Benchmark duration (s):                  11.29     
+Output token throughput (tok/s):         283.51    
+Mean TTFT (ms):                          908.06    
+Median TTFT (ms):                        799.39    
+prompt tokens computed=11810 reused=658048 hit rate=98.2%
+DONE

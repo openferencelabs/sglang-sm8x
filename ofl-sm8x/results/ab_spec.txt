@@ -1,0 +1,45 @@
+=== nospec ()
+[sharegpt c=1] Successful requests: 16 
+[sharegpt c=1] Output token throughput (tok/s): 74.97 
+[sharegpt c=1] Mean TTFT (ms): 197.88 
+[sharegpt c=1] Mean ITL (ms): 12.73 
+[sharegpt c=1] P99 ITL (ms): 13.22 
+[sharegpt c=4] Successful requests: 16 
+[sharegpt c=4] Output token throughput (tok/s): 214.92 
+[sharegpt c=4] Mean TTFT (ms): 327.64 
+[sharegpt c=4] Mean ITL (ms): 17.55 
+[sharegpt c=4] P99 ITL (ms): 18.34 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 482.62 
+[sharegpt c=16] Mean TTFT (ms): 1423.87 
+[sharegpt c=16] Mean ITL (ms): 28.00 
+[sharegpt c=16] P99 ITL (ms): 29.66 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 383.81 
+[sharegpt c=64] Mean TTFT (ms): 6222.96 
+[sharegpt c=64] Mean ITL (ms): 135.92 
+[sharegpt c=64] P99 ITL (ms): 512.79 
+=== dspark8 (--speculative-algorithm DSPARK --speculative-num-draft-tokens 8 --speculative-draft-attention-backend triton)
+[sharegpt c=1] Successful requests: 16 
+[sharegpt c=1] Output token throughput (tok/s): 89.23 
+[sharegpt c=1] Mean TTFT (ms): 211.19 
+[sharegpt c=1] Mean ITL (ms): 10.66 
+[sharegpt c=1] P99 ITL (ms): 28.98 
+[sharegpt c=4] Successful requests: 16 
+[sharegpt c=4] Output token throughput (tok/s): 187.29 
+[sharegpt c=4] Mean TTFT (ms): 315.95 
+[sharegpt c=4] Mean ITL (ms): 19.42 
+[sharegpt c=4] P99 ITL (ms): 60.62 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 300.75 
+[sharegpt c=16] Mean TTFT (ms): 577.47 
+[sharegpt c=16] Mean ITL (ms): 49.64 
+[sharegpt c=16] P99 ITL (ms): 244.96 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 323.71 
+[sharegpt c=64] Mean TTFT (ms): 29000.75 
+[sharegpt c=64] Mean ITL (ms): 66.80 
+[sharegpt c=64] P99 ITL (ms): 308.55 
+mean accept len (last 133 decode log lines): 2.4115
+=== dspark4: SERVER FAILED TO START
+DONE

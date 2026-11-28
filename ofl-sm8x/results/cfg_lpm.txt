@@ -1,0 +1,13 @@
+=== lpm (--schedule-policy lpm)
+graph bs: 1 2 4 8 12 16 24 32 40 48 56 64 72 80 88 96 104 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 479.71 
+[sharegpt c=16] Mean TTFT (ms): 1613.32 
+[sharegpt c=16] Mean ITL (ms): 27.45 
+[sharegpt c=16] P99 ITL (ms): 28.97 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 855.98 
+[sharegpt c=64] Mean TTFT (ms): 5611.08 
+[sharegpt c=64] Mean ITL (ms): 53.61 
+[sharegpt c=64] P99 ITL (ms): 57.84 
+DONE

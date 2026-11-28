@@ -1,0 +1,16 @@
+=== hc_swa15 (--kv-cache-dtype fp8_e5m2 --swa-full-tokens-ratio 0.15 --max-total-tokens 500000 --enable-hierarchical-cache --hicache-size 30 --hicache-write-policy write_through --hicache-io-backend direct --hicache-mem-layout page_first_direct)
+--- pass 1
+Successful requests:                     220       
+Benchmark duration (s):                  275.75    
+Output token throughput (tok/s):         25.53     
+Mean TTFT (ms):                          11831.88  
+Median TTFT (ms):                        11062.77  
+prompt tokens computed=964299 reused=500992 hit rate=34.2%
+--- pass 2
+Successful requests:                     220       
+Benchmark duration (s):                  275.90    
+Output token throughput (tok/s):         25.52     
+Mean TTFT (ms):                          11838.92  
+Median TTFT (ms):                        11070.59  
+prompt tokens computed=964299 reused=500992 hit rate=34.2%
+DONE

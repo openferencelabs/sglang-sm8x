@@ -1,0 +1,13 @@
+=== chunk8192 (--chunked-prefill-size 8192)
+graph bs: 1 2 4 8 12 16 24 32 40 48 56 64 72 80 88 96 104 
+[sharegpt c=16] Successful requests: 64 
+[sharegpt c=16] Output token throughput (tok/s): 475.16 
+[sharegpt c=16] Mean TTFT (ms): 1664.71 
+[sharegpt c=16] Mean ITL (ms): 27.57 
+[sharegpt c=16] P99 ITL (ms): 29.07 
+[sharegpt c=64] Successful requests: 256 
+[sharegpt c=64] Output token throughput (tok/s): 858.28 
+[sharegpt c=64] Mean TTFT (ms): 5556.49 
+[sharegpt c=64] Mean ITL (ms): 53.61 
+[sharegpt c=64] P99 ITL (ms): 57.87 
+DONE

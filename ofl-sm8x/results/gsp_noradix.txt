@@ -1,0 +1,10 @@
+=== noradix (--disable-radix-cache)
+Successful requests:                     128       
+Benchmark duration (s):                  176.63    
+Input token throughput (tok/s):          3258.11   
+Output token throughput (tok/s):         92.76     
+Mean TTFT (ms):                          19156.52  
+Median TTFT (ms):                        18894.41  
+Mean ITL (ms):                           196.64    
+radix: prompt tokens computed=589117 reused=0 hit rate=0.0%
+DONE
